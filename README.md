@@ -56,7 +56,9 @@ O site é publicado como site estático a partir do build do Vite. A configuraç
 | Diretório        | `dist`          |
 | Node             | 22              |
 
-Para publicar, conecte este repositório em **Netlify → Add new site → Import an existing project** e confirme as configurações acima. Cada push na branch `main` gera um novo deploy automaticamente.
+**Site publicado:** https://isael-montagens.netlify.app
+
+O projeto Netlify é `isael-montagens` (time `mgluz1`). Os deploys atuais são enviados manualmente pelo conector do Netlify, então um push na `main` **não** publica sozinho. Para ativar o deploy automático a cada push, conecte o repositório em **Netlify → Site configuration → Build & deploy → Link repository**; as configurações acima já estão no `netlify.toml`.
 
 ## Acessibilidade e desempenho
 
