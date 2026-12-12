@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #f6f2ea;
+    --paper-bright: #fcfbf8;
+    --sand: #eae2d3;
+    --sand-deep: #dfd5c2;
+    --ink: #161513;
+    --ink-soft: #4e4942;
+    --ink-muted: #6e675d;
+    --brand-yellow: #ffc800;
+    --brand-amber: #f4b400;
+    --ochre: #9a5b04;
+    --industrial-bg: #12110f;
+    --industrial-surface: #1b1a17;
+    --whatsapp: #25d366;
+    --laser: #22c55e;
+
+    --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: #b7ac99 #f6f2ea;
+    scrollbar-width: thin;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+    caret-color: var(--ochre);
+  }
+
+  ::selection {
+    background-color: var(--brand-yellow);
+    color: var(--ink);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--ochre);
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  /* Botões: estilo "sólido com sombra dura" (botoes.md)
+     Nunca animar transform ou box-shadow deste botão com GSAP ou Motion. */
+  .btn-solid {
+    --shadow: #161513;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    border: 2px solid #161513;
+    border-radius: 12px;
+    box-shadow: 5px 5px 0 0 var(--shadow);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      transform 160ms var(--ease-expo),
+      box-shadow 160ms var(--ease-expo),
+      background-color 160ms var(--ease-expo);
+  }
+
+  .btn-solid:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 0 var(--shadow);
+  }
+
+  .btn-solid:active {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 0 var(--shadow);
+  }
+
+  .btn-solid:focus-visible {
+    outline: 3px solid #9a5b04;
+    outline-offset: 3px;
+  }
+
+  .btn-solid--on-dark {
+    --shadow: #f6f2ea;
+    border-color: #f6f2ea;
+  }
+
+  .btn-solid--on-dark:focus-visible {
+    outline: 3px solid #ffc800;
+    outline-offset: 3px;
+  }
+
+  /* Botão secundário (sem sombra dura quando há botão primário na tela) */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    border: 2px solid #161513;
+    border-radius: 12px;
+    background-color: #fcfbf8;
+    color: #161513;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition:
+      background-color 180ms var(--ease-expo),
+      color 180ms var(--ease-expo);
+  }
+
+  .btn-secondary:hover {
+    background-color: #eae2d3;
+  }
+
+  /* Link de texto editorial com seta */
+  .link-editorial {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    text-underline-offset: 5px;
+    transition: color 180ms var(--ease-expo);
+  }
+
+  .link-editorial .link-arrow {
+    transition: transform 220ms var(--ease-expo);
+  }
+
+  .link-editorial:hover .link-arrow {
+    transform: translateY(3px);
+  }
+}
+
+/* Tratamento fotográfico sutil para consistência editorial de cor e luz */
+.photo-grade {
+  filter: contrast(1.03) saturate(1.04);
+}
+
+/* Grade arquitetônica bem sutil para o palco de precisão */
+.bg-drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(22, 21, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 21, 19, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(246, 242, 234, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 242, 234, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .btn-solid {
+    transition-duration: 0.01ms;
+  }
+}

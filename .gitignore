@@ -1,0 +1,24 @@
+# Dependências e build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Sistema e ambiente
+.DS_Store
+.env
+.env.*
+.netlify/
+
+# Materiais internos (não publicar no repositório público)
+/PLAN.md
+/briefing.md
+/botoes.md
+/links.txt
+
+# Arquivos fora do site
+/imagem1.png
+/imagem2.png
+/assinatura/
+/mglabs-sikills/
+/public/imagem1.png
+/public/imagem2.png
