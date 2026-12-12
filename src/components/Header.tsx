@@ -39,7 +39,7 @@ export function Header() {
     <header
       className={`sticky top-0 z-40 transition-colors duration-300 ${
         scrolled
-          ? 'border-b border-[#161513]/12 bg-[#F6F2EA]/92 backdrop-blur-md'
+          ? 'border-b border-[#161513]/12 bg-[#F6F2EA]/96'
           : 'border-b border-transparent bg-[#F6F2EA]'
       }`}
     >
@@ -89,11 +89,11 @@ export function Header() {
           <motion.nav
             id="mobile-nav"
             aria-label="Menu mobile"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-[#161513]/12 bg-[#FCFBF8] lg:hidden"
+            initial={{ y: -8, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -8, opacity: 0 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-x-0 top-full border-y border-[#161513]/12 bg-[#FCFBF8] shadow-[0_18px_30px_rgba(22,21,19,0.10)] lg:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-5 sm:px-8">
               {NAV_LINKS.map((link) => (

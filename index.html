@@ -24,9 +24,32 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Só os pesos que o site usa (Cormorant só em itálico negrito; Mono em 400/600/700).
+         O carregamento não bloqueia a renderização: o texto aparece na fonte do sistema e troca
+         quando a fonte chega (display=swap). -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Retrato do Hero (maior elemento da primeira tela). O site é montado por JavaScript, então
+         sem este preload o navegador só descobriria a imagem depois de baixar e rodar o bundle. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/img/retrato-isael-800.webp"
+      imagesrcset="/img/retrato-isael-400.webp 400w, /img/retrato-isael-600.webp 600w, /img/retrato-isael-800.webp 800w"
+      imagesizes="(min-width: 640px) 273px, 253px"
+      fetchpriority="high"
     />
 
     <script type="application/ld+json">

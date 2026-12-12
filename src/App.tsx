@@ -13,6 +13,10 @@ import { FooterAndPrivacy } from './components/FooterAndPrivacy'
 
 gsap.registerPlugin(ScrollTrigger)
 
+// No celular, a barra de endereço some e aparece ao rolar e isso dispara "resize". Sem isto, o
+// ScrollTrigger recalcula todos os gatilhos a cada vez, no meio da rolagem.
+ScrollTrigger.config({ ignoreMobileResize: true })
+
 export function App() {
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh()

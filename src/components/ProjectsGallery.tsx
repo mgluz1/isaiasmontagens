@@ -8,8 +8,14 @@ import {
   type GalleryItem,
   buildWhatsAppUrl,
 } from '../data/siteData'
+import { useMediaQuery } from '../useMediaQuery'
+import { Photo } from './Photo'
 
 export function ProjectsGallery() {
+  // `layout` (o card deslizar até a nova posição) mede o DOM e anima na thread principal, para
+  // todos os cards e para o container, a cada filtro. É bom no desktop e pesado no celular, onde
+  // ficam só o fade e o deslocamento leve de entrada/saída.
+  const animateLayout = useMediaQuery('(min-width: 1024px)')
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>('Todos')
   const [showAll, setShowAll] = useState(false)
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null)
@@ -95,13 +101,15 @@ export function ProjectsGallery() {
 
         {/* Asymmetric Editorial Masonry Grid */}
         <motion.div
-          layout
+          layout={animateLayout}
           className="mt-10 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3"
         >
-          <AnimatePresence mode="popLayout">
+          {/* initial={false}: os cards já presentes na carga não animam de entrada (eram 9
+              animações simultâneas, fora da tela, só para a página abrir) */}
+          <AnimatePresence initial={false} mode={animateLayout ? 'popLayout' : 'sync'}>
             {visibleItems.map((item) => (
               <motion.figure
-                layout
+                layout={animateLayout}
                 key={item.id}
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -115,11 +123,11 @@ export function ProjectsGallery() {
                   aria-label={`Ampliar foto: ${item.title}`}
                   className="relative block w-full overflow-hidden rounded-[13px] bg-[#EAE2D3] text-left"
                 >
-                  <img
+                  <Photo
                     src={item.src}
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, calc(100vw - 60px)"
                     alt={item.title}
-                    loading="lazy"
-                    className={`photo-grade w-full object-cover transition duration-500 group-hover:scale-[1.03] ${
+                    className={`w-full object-cover transition duration-500 group-hover:scale-[1.03] ${
                       item.aspect === 'tall'
                         ? 'aspect-[4/5]'
                         : item.aspect === 'wide'
@@ -127,7 +135,7 @@ export function ProjectsGallery() {
                           : 'aspect-[5/4]'
                     }`}
                   />
-                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#161513]/20 bg-[#FCFBF8]/90 text-[#161513] opacity-0 backdrop-blur-sm transition duration-200 group-hover:opacity-100">
+                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#161513]/20 bg-[#FCFBF8]/90 text-[#161513] opacity-0 transition duration-200 group-hover:opacity-100">
                     <Expand className="h-4 w-4" />
                   </span>
                 </button>
@@ -173,7 +181,7 @@ export function ProjectsGallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxItem(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#12110F]/92 p-4 backdrop-blur-sm sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#12110F]/92 p-4 sm:p-8"
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
@@ -193,8 +201,10 @@ export function ProjectsGallery() {
               </button>
 
               <div className="relative flex items-center justify-center bg-[#12110F] p-4 lg:col-span-8">
-                <img
+                <Photo
                   src={lightboxItem.src}
+                  sizes="(min-width: 1024px) 800px, 100vw"
+                  loading="eager"
                   alt={lightboxItem.title}
                   className="max-h-[65vh] w-auto rounded-xl object-contain lg:max-h-[82vh]"
                 />

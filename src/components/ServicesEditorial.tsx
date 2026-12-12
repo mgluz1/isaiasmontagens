@@ -2,9 +2,14 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, CheckCircle2, MessageCircle } from 'lucide-react'
 import { SERVICE_CATEGORIES, buildWhatsAppUrl } from '../data/siteData'
+import { useMediaQuery } from '../useMediaQuery'
+import { Photo } from './Photo'
 
 export function ServicesEditorial() {
   const [activeId, setActiveId] = useState(SERVICE_CATEGORIES[0].id)
+  // Animar `height` obriga o navegador a refazer o layout da página inteira abaixo, a cada quadro.
+  // O desktop aguenta; no celular o item abre direto e só aparece com fade (opacity é barato).
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
   const activeService =
     SERVICE_CATEGORIES.find((s) => s.id === activeId) ?? SERVICE_CATEGORIES[0]
 
@@ -62,9 +67,13 @@ export function ServicesEditorial() {
                     {isActive && (
                       <motion.div
                         key="content"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
+                        initial={isDesktop ? { height: 0, opacity: 0 } : { opacity: 0 }}
+                        animate={isDesktop ? { height: 'auto', opacity: 1 } : { opacity: 1 }}
+                        exit={
+                          isDesktop
+                            ? { height: 0, opacity: 0 }
+                            : { opacity: 0, transition: { duration: 0 } }
+                        }
                         transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
@@ -86,10 +95,11 @@ export function ServicesEditorial() {
 
                           {/* Mobile inline preview photo */}
                           <div className="mt-5 overflow-hidden rounded-2xl border-2 border-[#161513]/15 bg-[#FCFBF8] p-2 lg:hidden">
-                            <img
+                            <Photo
                               src={category.featuredPhoto}
+                              sizes="calc(100vw - 70px)"
                               alt={category.featuredCaption}
-                              className="photo-grade aspect-[4/3] w-full rounded-xl object-cover"
+                              className="aspect-[4/3] w-full rounded-xl object-cover"
                             />
                             <p className="mt-2 px-1 text-xs font-medium text-[#4E4942]">
                               {category.featuredCaption}
@@ -130,10 +140,11 @@ export function ServicesEditorial() {
                 {/* Primary real photo */}
                 <div className="overflow-hidden rounded-[24px] border-2 border-[#161513] bg-[#FCFBF8] p-3 shadow-[0_20px_42px_rgba(22,21,19,0.12)]">
                   <div className="aspect-[4/3] overflow-hidden rounded-[16px] bg-[#EAE2D3]">
-                    <img
+                    <Photo
                       src={activeService.featuredPhoto}
+                      sizes="560px"
                       alt={activeService.featuredCaption}
-                      className="photo-grade h-full w-full object-cover"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                   <p className="mt-3 max-w-[54%] px-1 pb-1 text-sm font-medium leading-snug text-[#161513]">
@@ -144,10 +155,11 @@ export function ServicesEditorial() {
                 {/* Overlapping secondary detail photo — clear of caption text */}
                 <div className="relative -mt-14 ml-auto mr-4 w-60 overflow-hidden rounded-[20px] border-2 border-[#161513] bg-[#FCFBF8] p-2 shadow-[0_18px_36px_rgba(22,21,19,0.18)]">
                   <div className="aspect-[4/3] overflow-hidden rounded-[12px] bg-[#EAE2D3]">
-                    <img
+                    <Photo
                       src={activeService.secondaryPhoto}
+                      sizes="240px"
                       alt={activeService.secondaryCaption}
-                      className="photo-grade h-full w-full object-cover"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                   <p className="mt-2 px-1 text-xs leading-snug text-[#4E4942]">

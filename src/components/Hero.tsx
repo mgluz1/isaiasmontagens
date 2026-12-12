@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { ArrowDown, ArrowUpRight, Building2, Home, MapPin, MessageCircle } from 'lucide-react'
 import { BRAND, WHATSAPP_MESSAGES, buildWhatsAppUrl } from '../data/siteData'
+import { Photo, RETRATO_ISAEL } from './Photo'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -53,8 +54,11 @@ export function Hero() {
             },
             '-=0.7',
           )
+      })
 
-        // Subtle depth parallax on scroll
+      // Parallax só no desktop: no celular ele roda a cada rolagem (trabalho na thread principal)
+      // para um deslocamento de poucos pixels que o usuário mal percebe.
+      mm.add('(prefers-reduced-motion: no-preference) and (min-width: 1024px)', () => {
         gsap.to('.hero-parallax-back', {
           y: -36,
           ease: 'none',
@@ -170,22 +174,31 @@ export function Hero() {
                 {/* Top-left floating brand logo beside Isael */}
                 <div className="hero-parallax-back absolute left-4 top-6 z-0 hidden w-36 sm:block">
                   <div className="hero-float-photo flex aspect-square flex-col items-center justify-center rounded-2xl border-2 border-[#161513]/15 bg-[#FCFBF8] p-4 shadow-[0_14px_28px_rgba(22,21,19,0.12)]">
+                    {/* lazy: este bloco é `hidden` no celular, e uma imagem lazy escondida não baixa */}
                     <img
                       src="/logo.png"
                       alt="Logotipo Isael Montagens"
+                      width={192}
+                      height={175}
                       className="h-24 w-24 object-contain"
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </div>
 
                 {/* Main Cutout of Isael */}
                 <div className="hero-portrait relative z-10 flex justify-center sm:justify-end sm:pr-2">
+                  {/* Maior elemento da primeira tela: prioridade alta. A altura é limitada pelo CSS
+                      (380/410 px), então a largura exibida é ~253/273 px; `sizes` reflete isso. */}
                   <img
-                    src="/image copy.png"
+                    {...RETRATO_ISAEL}
+                    sizes="(min-width: 640px) 273px, 253px"
                     alt="Isael — Montador profissional de móveis e instalações"
                     className="max-h-[380px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(22,21,19,0.18)] sm:max-h-[410px]"
                     loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
                 </div>
               </div>
@@ -197,10 +210,12 @@ export function Hero() {
                   className="hero-float-photo group flex items-center gap-3.5 rounded-2xl border-2 border-[#161513] bg-[#FCFBF8] p-2.5 shadow-[0_16px_32px_rgba(22,21,19,0.14)] transition-colors hover:bg-[#FFFFFF]"
                 >
                   <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#161513]/15">
-                    <img
+                    <Photo
                       src="/fotos-39/foto-29.jpg"
+                      sizes="56px"
+                      loading="eager"
                       alt="Painel ripado amadeirado com iluminação LED instalado por Isael Montagens"
-                      className="photo-grade h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="min-w-0 pr-1">

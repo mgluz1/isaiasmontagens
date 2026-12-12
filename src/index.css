@@ -160,10 +160,9 @@
   }
 }
 
-/* Tratamento fotográfico sutil para consistência editorial de cor e luz */
-.photo-grade {
-  filter: contrast(1.03) saturate(1.04);
-}
+/* O tratamento fotográfico (contraste 1.03, saturação 1.04) agora é embutido nas imagens por
+   scripts/optimize-images.mjs. Antes era um `filter` CSS em cada foto, que custa pintura e
+   memória no celular sem mudar o resultado visual. */
 
 /* Grade arquitetônica bem sutil para o palco de precisão */
 .bg-drafting-grid {

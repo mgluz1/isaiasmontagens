@@ -1,5 +1,6 @@
 import { Building2, MessageCircle, Warehouse } from 'lucide-react'
 import { INDUSTRIAL_STEPS, WHATSAPP_MESSAGES, buildWhatsAppUrl } from '../data/siteData'
+import { PORTA_PALETE } from './Photo'
 
 export function IndustrialSection() {
   const whatsappIndustrial = buildWhatsAppUrl(WHATSAPP_MESSAGES.industrial)
@@ -44,10 +45,12 @@ export function IndustrialSection() {
             <div className="overflow-hidden rounded-[22px] border border-[#F6F2EA]/18 bg-[#1B1A17] p-2.5">
               <div className="aspect-[4/5] max-h-[460px] w-full overflow-hidden rounded-[14px]">
                 <img
-                  src="/porta-palete.png"
+                  {...PORTA_PALETE}
+                  sizes="(min-width: 1024px) 40vw, calc(100vw - 60px)"
                   alt="Estruturas industriais de porta-paletes em galpão logístico"
-                  className="photo-grade h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-center"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 text-xs text-[#F6F2EA]/75">

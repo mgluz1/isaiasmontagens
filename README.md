@@ -36,15 +36,34 @@ npm run preview   # serve o build localmente para conferência
 src/
 ├── App.tsx                 # composição das seções
 ├── components/             # Hero, Header, Serviços, Precisão, Galeria, Industrial, Processo, Rodapé
+│   └── Photo.tsx           # foto responsiva (srcset + dimensões) usada em todo o site
 ├── data/siteData.ts        # textos e conteúdos editáveis do site
+├── data/photoManifest.ts   # GERADO: dimensões e tamanhos de cada foto (não editar à mão)
 └── index.css               # tokens de design e estilos globais
 public/
-├── fotos-39/               # fotos reais de obras usadas na galeria e nas seções
+├── fotos-39/               # fotos originais de obras (fonte das versões otimizadas)
+├── img/                    # GERADO: WebP otimizados que o site realmente serve
 ├── assinatura/             # assinatura "desenvolvido por MGLabs"
 ├── logo.png, robots.txt, sitemap.xml
+assets-src/                 # PNGs originais pesados (retrato, porta-palete, logo), fora do deploy
+scripts/optimize-images.mjs # gera public/img/ e src/data/photoManifest.ts
 index.html                  # metadados, Open Graph e JSON-LD (LocalBusiness)
 docs/banner.png             # banner deste README
 ```
+
+## Imagens e desempenho no celular
+
+As fotos originais pesam de 100 KB a 3 MB, o que é caro em rede móvel. O site serve versões WebP em vários tamanhos (o navegador escolhe a menor que cabe na tela via `srcset`), com o tratamento de cor já embutido, e informa largura e altura de cada imagem para a página não pular ao carregar.
+
+**Ao adicionar ou trocar uma foto:**
+
+1. Coloque o JPG em `public/fotos-39/` e use-o no código com o componente `<Photo src="/fotos-39/foto-XX.jpg" sizes="..." />`.
+2. Rode `npm run optimize:images` para gerar as versões otimizadas e atualizar o manifesto.
+3. Faça o commit dos arquivos gerados em `public/img/` e de `src/data/photoManifest.ts`.
+
+Se o passo 2 for esquecido, a foto continua aparecendo (usa o original), só que sem otimização.
+
+Na animação, o que pesa no celular (`height` e `layout` animados, `backdrop-blur`, parallax e re-render por rolagem) é simplificado em telas pequenas ou de toque; o desktop mantém os efeitos completos.
 
 ## Hospedagem (Netlify)
 

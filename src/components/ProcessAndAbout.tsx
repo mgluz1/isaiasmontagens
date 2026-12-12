@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown, Globe2, MapPin, MessageCircle } from 'lucide-react'
+import { RETRATO_ISAEL } from './Photo'
 import {
   BRAND,
   FAQ_ITEMS,
@@ -89,10 +90,12 @@ export function ProcessAndAbout() {
             <div className="lg:col-span-5">
               <div className="relative overflow-hidden rounded-[26px] border-2 border-[#161513] bg-[#F6F2EA] px-6 pt-8">
                 <img
-                  src="/image copy.png"
+                  {...RETRATO_ISAEL}
+                  sizes="287px"
                   alt="Isael — responsável pela Isael Montagens"
                   className="mx-auto max-h-[430px] w-auto object-contain"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="border-t-2 border-[#161513]/12 py-4 text-center">
                   <p className="text-sm font-bold text-[#161513]">{BRAND.name}</p>

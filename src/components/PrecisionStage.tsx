@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { Crosshair, Check } from 'lucide-react'
+import { Photo } from './Photo'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -41,30 +42,42 @@ const CRAFT_PILLARS = [
 
 export function PrecisionStage() {
   const sectionRef = useRef<HTMLElement>(null)
-  const [angleText, setAngleText] = useState('0.0°')
-  const [locked, setLocked] = useState(true)
+  const readoutRef = useRef<HTMLSpanElement>(null)
+  const readoutTextRef = useRef<HTMLSpanElement>(null)
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        setLocked(false)
-        setAngleText('2.8°')
+      // O marcador de ângulo muda ao rolar. Escrevemos direto no DOM em vez de usar useState:
+      // com estado, cada mudança de 0,1° re-renderizava a seção inteira (5 fotos) no meio da
+      // rolagem, o que no celular vira engasgo.
+      const paintReadout = (progress: number) => {
+        const readout = readoutRef.current
+        const text = readoutTextRef.current
+        if (!readout || !text) return
+        const locked = progress >= 0.92
+        const angle = Math.max(0, 2.8 * (1 - progress)).toFixed(1)
+        const label = locked ? '0.0° · NO ESQUADRO' : `${angle}° · AJUSTANDO`
+        if (text.textContent !== label) text.textContent = label
+        const state = String(locked)
+        if (readout.dataset.locked !== state) readout.dataset.locked = state
+      }
 
-        const proxy = { deg: 2.8 }
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        paintReadout(0)
+
+        // Em telas de toque a rolagem já tem inércia nativa: o suavizado do scrub só somaria
+        // atraso e trabalho contínuo depois que o dedo para. Lá, o scrub acompanha 1:1.
+        const scrub = window.matchMedia('(pointer: coarse)').matches ? true : 0.9
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top 78%',
             end: 'center 42%',
-            scrub: 0.9,
-            onUpdate: (self) => {
-              const current = Math.max(0, 2.8 * (1 - self.progress))
-              setAngleText(`${current.toFixed(1)}°`)
-              setLocked(self.progress >= 0.92)
-            },
+            scrub,
+            onUpdate: (self) => paintReadout(self.progress),
           },
         })
 
@@ -93,7 +106,8 @@ export function PrecisionStage() {
           0.08,
         )
 
-        tl.to(proxy, { deg: 0, ease: 'none' }, 0)
+        // Se o usuário passar a preferir menos movimento, volta ao estado final ("no esquadro")
+        return () => paintReadout(1)
       })
     },
     { scope: sectionRef },
@@ -124,18 +138,12 @@ export function PrecisionStage() {
                 Alinhamento ao rolar
               </span>
               <span
-                className={`font-mono-tech inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
-                  locked
-                    ? 'border-[#15803D]/30 bg-[#15803D]/12 text-[#14532D]'
-                    : 'border-[#161513]/20 bg-[#FCFBF8] text-[#161513]'
-                }`}
+                ref={readoutRef}
+                data-locked="true"
+                className="group/readout font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#161513]/20 bg-[#FCFBF8] px-3 py-1 text-xs font-semibold text-[#161513] transition-colors data-[locked=true]:border-[#15803D]/30 data-[locked=true]:bg-[#15803D]/12 data-[locked=true]:text-[#14532D]"
               >
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    locked ? 'bg-[#22C55E]' : 'bg-[#9A5B04]'
-                  }`}
-                />
-                {locked ? '0.0° · NO ESQUADRO' : `${angleText} · AJUSTANDO`}
+                <span className="h-2 w-2 rounded-full bg-[#9A5B04] group-data-[locked=true]/readout:bg-[#22C55E]" />
+                <span ref={readoutTextRef}>0.0° · NO ESQUADRO</span>
               </span>
             </div>
             <div className="h-[2px] w-full overflow-hidden bg-[#161513]/15">
@@ -153,10 +161,11 @@ export function PrecisionStage() {
           {/* Featured Real Completed Work Photo */}
           <div className="relative overflow-hidden rounded-[22px] border-2 border-[#161513] bg-[#161513] lg:col-span-5">
             <div className="relative h-full min-h-[380px] sm:min-h-[460px]">
-              <img
+              <Photo
                 src="/fotos-39/foto-29.jpg"
+                sizes="(min-width: 1024px) 40vw, calc(100vw - 40px)"
                 alt="Painel ripado amadeirado com LED embutido, TV centralizada e rack iluminado"
-                className="photo-grade h-full w-full object-cover"
+                className="h-full w-full object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#12110F] via-[#12110F]/80 to-transparent p-6 pt-16 text-[#F6F2EA]">
                 <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#FFC800]">
@@ -177,11 +186,11 @@ export function PrecisionStage() {
                 className={`precision-tile-${idx} group overflow-hidden rounded-[20px] border-2 border-[#161513]/15 bg-[#FCFBF8] p-2.5 shadow-[0_12px_28px_rgba(22,21,19,0.08)]`}
               >
                 <div className="aspect-[4/3] overflow-hidden rounded-[13px] bg-[#EAE2D3]">
-                  <img
+                  <Photo
                     src={work.src}
+                    sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, calc(100vw - 60px)"
                     alt={work.title}
-                    className="photo-grade h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
                 <figcaption className="flex items-center justify-between gap-2 px-2 pb-1 pt-3">

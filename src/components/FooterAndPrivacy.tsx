@@ -238,7 +238,7 @@ export function FooterAndPrivacy() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setPrivacyOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#12110F]/80 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#12110F]/80 p-4"
           >
             <motion.div
               initial={{ y: 20, opacity: 0 }}
