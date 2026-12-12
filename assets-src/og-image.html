@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  Fonte da imagem de compartilhamento (Open Graph), 1200x630.
+  Gera public/og-image.jpg com: npm run og:image
+  Edite aqui e rode o comando de novo; não edite o JPG à mão.
+-->
+<html lang="pt-BR"><head><meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #F6F2EA; font-family: 'Instrument Sans', system-ui, sans-serif; color: #161513; position: relative; }
+
+  /* painel areia atrás do retrato + faixa amarela da marca */
+  .painel { position: absolute; right: 0; top: 0; bottom: 0; width: 520px; background: #EAE2D3; }
+  .faixa  { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #FFC800; }
+  .arco   { position: absolute; right: 70px; bottom: -150px; width: 400px; height: 400px; border-radius: 50%; background: #FFC800; }
+
+  .texto { position: absolute; left: 76px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .logo { width: 104px; height: 95px; object-fit: contain; mix-blend-mode: multiply; margin-bottom: 22px; }
+  .eyebrow { font-size: 26px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #6E675D; margin-bottom: 14px; }
+  h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 132px; line-height: 0.88; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; color: #9A5B04; }
+  .sub { margin-top: 28px; font-size: 38px; line-height: 1.22; font-weight: 500; color: #4E4942; white-space: nowrap; }
+  .tag { align-self: flex-start; margin-top: 30px; background: #FFC800; color: #161513; font-weight: 700; font-size: 30px; padding: 12px 24px; border: 2px solid #161513; border-radius: 10px; box-shadow: 5px 5px 0 0 #161513; letter-spacing: -0.01em; }
+
+  .retrato { position: absolute; right: 20px; top: 22px; height: 700px; width: 467px; background: url('retrato-isael.png') top center / cover no-repeat; filter: drop-shadow(0 18px 26px rgba(22,21,19,0.28)); }
+</style></head>
+<body>
+  <div class="painel"></div>
+  <div class="arco"></div>
+  <div class="faixa"></div>
+  <div class="texto">
+    <img class="logo" src="logo.png" alt="" />
+    <div class="eyebrow">Goiânia e região</div>
+    <h1>Isael<br /><em>Montagens</em></h1>
+    <p class="sub">Montagem de móveis e<br />porta‑paletes industriais</p>
+    <span class="tag">Seu projeto em boas mãos!</span>
+  </div>
+  <div class="retrato"></div>
+</body></html>

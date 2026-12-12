@@ -41,12 +41,14 @@ src/
 ├── data/photoManifest.ts   # GERADO: dimensões e tamanhos de cada foto (não editar à mão)
 └── index.css               # tokens de design e estilos globais
 public/
+├── og-image.jpg            # GERADO: imagem da prévia de compartilhamento (1200x630)
 ├── fotos-39/               # fotos originais de obras (fonte das versões otimizadas)
 ├── img/                    # GERADO: WebP otimizados que o site realmente serve
 ├── assinatura/             # assinatura "desenvolvido por MGLabs"
 ├── logo.png, robots.txt, sitemap.xml
-assets-src/                 # PNGs originais pesados (retrato, porta-palete, logo), fora do deploy
+assets-src/                 # originais pesados (retrato, porta-palete, logo) e og-image.html, fora do deploy
 scripts/optimize-images.mjs # gera public/img/ e src/data/photoManifest.ts
+scripts/generate-og-image.mjs # gera public/og-image.jpg (prévia de compartilhamento)
 index.html                  # metadados, Open Graph e JSON-LD (LocalBusiness)
 docs/banner.png             # banner deste README
 ```
@@ -64,6 +66,18 @@ As fotos originais pesam de 100 KB a 3 MB, o que é caro em rede móvel. O site 
 Se o passo 2 for esquecido, a foto continua aparecendo (usa o original), só que sem otimização.
 
 Na animação, o que pesa no celular (`height` e `layout` animados, `backdrop-blur`, parallax e re-render por rolagem) é simplificado em telas pequenas ou de toque; o desktop mantém os efeitos completos.
+
+## Prévia de compartilhamento
+
+Ao colar o link no WhatsApp, Instagram, Facebook ou LinkedIn, aparece um cartão com a foto do Isael, o nome e a chamada. As tags ficam no `<head>` de [`index.html`](index.html) (Open Graph, com reserva para Twitter/X) e usam URLs absolutas de `https://isaelmontagens.com.br`.
+
+A imagem é `public/og-image.jpg`: 1200x630 (proporção 1,91:1), JPG e abaixo de 300 KB, limite do WhatsApp. Ela é desenhada em [`assets-src/og-image.html`](assets-src/og-image.html). Para mudar foto ou texto, edite esse HTML e rode:
+
+```bash
+npm run og:image   # renderiza com o Chrome e grava public/og-image.jpg
+```
+
+As redes guardam a prévia em cache. Depois de publicar uma mudança, peça uma nova leitura em [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) (vale para Facebook, Instagram e WhatsApp) e [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
 
 ## Hospedagem (Netlify)
 

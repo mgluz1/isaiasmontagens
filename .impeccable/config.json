@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-12T19:46:59.868Z",
+        "reason": "Claude: fonte já definida no site (src/index.css --font-sans); o og-image deve repetir a identidade do site. Não confirmado pelo usuário."
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "/Users/miguelluz/Desktop/isael/assets-src/og-image.html"
+        ],
+        "createdAt": "2026-12-12T19:46:59.880Z",
+        "reason": "Claude: Cormorant Garamond itálico é o destaque tipográfico já usado no Hero do site (font-editorial); o og-image reproduz a marca. Não confirmado pelo usuário."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "/Users/miguelluz/Desktop/isael/assets-src/og-image.html"
+        ],
+        "createdAt": "2026-12-12T19:46:59.892Z",
+        "reason": "Claude: fundo linho #F6F2EA é o --paper do site (src/index.css); o og-image reproduz a marca. Não confirmado pelo usuário."
+      }
+    ]
+  }
+}

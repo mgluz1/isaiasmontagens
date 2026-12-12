@@ -10,15 +10,46 @@
     />
     <meta name="theme-color" content="#F6F2EA" />
 
-    <!-- Open Graph -->
+    <link rel="canonical" href="https://isaelmontagens.com.br/" />
+
+    <!-- Prévia de compartilhamento (WhatsApp, Instagram, Facebook, LinkedIn).
+         - As URLs precisam ser absolutas: os robôs dessas redes não resolvem caminhos relativos.
+         - A imagem é 1200x630 (proporção 1,91:1), em JPG e abaixo de 300 KB: o WhatsApp descarta
+           previews mais pesados. Fonte editável em assets-src/og-image.html (npm run og:image).
+         - As redes guardam a prévia em cache. Ao trocar imagem ou textos, limpe o cache em
+           developers.facebook.com/tools/debug (Facebook, Instagram e WhatsApp) e
+           linkedin.com/post-inspector (LinkedIn). -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Isael Montagens" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" content="Montador de Móveis em Goiânia | Isael Montagens" />
+    <meta property="og:url" content="https://isaelmontagens.com.br/" />
+    <meta property="og:title" content="Isael Montagens | Montador de Móveis em Goiânia" />
     <meta
       property="og:description"
-      content="Da montagem do seu móvel às grandes estruturas de armazenagem: precisão, compromisso e acabamento em Goiânia e região, e porta-paletes em todo o Brasil."
+      content="Montagem de móveis, painéis e instalações em Goiânia e região, e porta-paletes industriais em todo o Brasil. Peça orçamento pelo WhatsApp."
     />
-    <meta property="og:image" content="/fotos-39/foto-29.jpg" />
+    <meta property="og:image" content="https://isaelmontagens.com.br/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://isaelmontagens.com.br/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Isael, montador de móveis da Isael Montagens, de braços cruzados com uniforme preto e amarelo. Goiânia e região."
+    />
+
+    <!-- Twitter/X usa o mesmo cartão grande; várias redes leem estas tags como reserva. -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Isael Montagens | Montador de Móveis em Goiânia" />
+    <meta
+      name="twitter:description"
+      content="Montagem de móveis, painéis e instalações em Goiânia e região, e porta-paletes industriais em todo o Brasil."
+    />
+    <meta name="twitter:image" content="https://isaelmontagens.com.br/og-image.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Isael, montador de móveis da Isael Montagens, de braços cruzados com uniforme preto e amarelo."
+    />
 
     <link rel="icon" type="image/png" href="/logo.png" />
 
@@ -57,6 +88,8 @@
         "@context": "https://schema.org",
         "@type": "HomeAndConstructionBusiness",
         "name": "Isael Montagens",
+        "url": "https://isaelmontagens.com.br/",
+        "image": "https://isaelmontagens.com.br/og-image.jpg",
         "description": "Montagem e desmontagem de móveis, instalações residenciais e comerciais, assistência técnica em móveis em Goiânia e região, e montagem e desmontagem industrial de porta-paletes em todo o Brasil.",
         "telephone": "+55-62-98137-5102",
         "areaServed": [
